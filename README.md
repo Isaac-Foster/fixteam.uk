@@ -33,7 +33,7 @@ Ao enviar, o formulário:
 
 1. Valida os campos e descarta bots (campo escondido `website`).
 2. Envia pelo EmailJS um aviso para a equipe. Com a resposta automática ligada, o visitante recebe uma confirmação no idioma em que estava no site.
-3. Avisa no Discord por `/api/discord-notify`, se `DISCORD_WEBHOOK_URL` estiver definido. Essa rota roda no servidor para o webhook não ficar público.
+3. Avisa no Discord por `/api/discord-notify`, se `DISCORD_WEBHOOK_URL` (ou o nome antigo `NEXT_PUBLIC_DISCORD_WEBHOOK_URL`) estiver definido. Essa rota roda no servidor para o webhook não ficar público.
 
 ### Configurando o EmailJS
 

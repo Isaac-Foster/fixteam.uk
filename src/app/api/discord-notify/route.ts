@@ -30,7 +30,9 @@ function reply(body: ContactResponse, status = 200) {
 }
 
 export async function POST(request: Request) {
-  const url = process.env.DISCORD_WEBHOOK_URL;
+  // NEXT_PUBLIC_DISCORD_WEBHOOK_URL é o nome antigo, já cadastrado na Vercel. Lido só aqui no servidor,
+  // não vai para o navegador porque nenhum componente usa essa variável.
+  const url = process.env.DISCORD_WEBHOOK_URL || process.env.NEXT_PUBLIC_DISCORD_WEBHOOK_URL;
   if (!url) return reply({ ok: false, error: "not_configured" }, 503);
 
   let raw: Record<string, unknown>;
