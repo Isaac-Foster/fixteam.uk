@@ -10,7 +10,7 @@ import type { ContactErrorCode, ContactInput } from "@/lib/contact";
 // a proteção é a lista de domínios permitidos em Account > Security.
 // Os IDs do serviço e do template são definidos ao criá-los no painel (ver README.md).
 const SERVICE_ID = "service_fixteam";
-const TEMPLATE_ID = "template_contato";
+const TEMPLATE_ID = "template_f2bl20v";
 const PUBLIC_KEY = "vLAiluFZGzcOmZHdE";
 
 export class ContactSendError extends Error {
