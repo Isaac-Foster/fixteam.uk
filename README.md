@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# fixteam.uk
 
-## Getting Started
+Site da FixTeam: automação (RPA), sites e sistemas web. Next.js 15 (App Router), React 19 e Tailwind CSS 4.
 
-First, run the development server:
+## Rodando localmente
 
 ```bash
+npm install
+cp .env.example .env.local   # opcional: webhook do Discord
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Caminho | O que tem |
+| --- | --- |
+| `src/app/page.tsx` | Página única com todas as seções |
+| `src/lib/emailjs.ts` | Envio do formulário pelo EmailJS |
+| `src/lib/contact.ts` | Validação compartilhada entre formulário e API |
+| `src/app/api/discord-notify/route.ts` | Aviso no Discord a cada contato (opcional) |
+| `emailjs/*.html` | HTML dos templates para colar no EmailJS |
+| `src/lib/i18n.tsx` | Idioma (PT/EN), escolhido pelo navegador ou pelo botão PT/EN |
+| `src/locales/*.json` | Todos os textos do site e dos e-mails |
+| `DESIGN.md` | Cores, tipografia e regras visuais |
 
-## Learn More
+## Formulário de contato
 
-To learn more about Next.js, take a look at the following resources:
+O e-mail sai direto do navegador pelo [EmailJS](https://www.emailjs.com/). O layout fica no template do painel do EmailJS; o código só manda as variáveis.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ao enviar, o formulário:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Valida os campos e descarta bots (campo escondido `website`).
+2. Envia pelo EmailJS um aviso para a equipe. Com a resposta automática ligada, o visitante recebe uma confirmação no idioma em que estava no site.
+3. Avisa no Discord por `/api/discord-notify`, se `DISCORD_WEBHOOK_URL` estiver definido. Essa rota roda no servidor para o webhook não ficar público.
 
-## Deploy on Vercel
+### Configurando o EmailJS
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Os IDs ficam fixos em `src/lib/emailjs.ts`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Constante | Valor | Onde fica no painel |
+| --- | --- | --- |
+| `SERVICE_ID` | `service_fixteam` | Email Services > (serviço) > Service ID |
+| `TEMPLATE_ID` | `template_contato` | Email Templates > (template de aviso) > Settings > Template ID |
+| `PUBLIC_KEY` | `vLAiluFZGzcOmZHdE` | Account > General > Public Key |
+
+Crie o serviço e o template com exatamente esses IDs. Se gerar chaves novas (Refresh Keys), atualize `PUBLIC_KEY`.
+
+**1. Serviço.** Em **Email Services**, conecte o provedor que envia os e-mails (Gmail, Outlook, SMTP etc.) com o Service ID `service_fixteam`. Para enviar pelo Brevo, use SMTP com `smtp-relay.brevo.com`, porta `587`, e o login/senha SMTP do Brevo.
+
+**2. Template de aviso para a equipe.** Em **Email Templates > Create New Template**:
+
+- **Content > Edit Content > Code Editor:** cole `emailjs/contact-notification.html`.
+- **Subject:** `Contato pelo site: {{subject}} – {{from_name}}`
+- **To Email:** `contact@fixteam.uk`
+- **From Name:** `Site FixTeam`
+- **Reply To:** `{{email}}` (assim o "Responder" vai para o visitante)
+- **Settings > Template ID:** `template_contato`
+
+**3. Template de resposta automática.** Crie outro template:
+
+- **Code Editor:** cole `emailjs/contact-auto-reply.html`.
+- **Subject:** `{{reply_subject}}`
+- **To Email:** `{{email}}`
+- **From Name:** `FixTeam`
+- **Reply To:** `contact@fixteam.uk`
+- **Settings > Template ID:** `template_resposta` (não é usado no código, só para organizar)
+
+Depois, abra o template de aviso, vá na aba **Auto-Reply** e selecione esse template. Confira no seu plano se a resposta automática conta no limite mensal de envios.
+
+**4. Segurança.** Em **Account > Security**, restrinja os domínios permitidos a `fixteam.uk` para ninguém usar suas chaves em outro site.
+
+Variáveis disponíveis nos templates:
+
+| Variável | Conteúdo |
+| --- | --- |
+| `from_name`, `email`, `message` | Dados do formulário |
+| `subject` | Assunto escolhido, em português |
+| `language` | Idioma do visitante (`Português` ou `Inglês`) |
+| `reply_subject`, `reply_greeting`, `reply_body`, `reply_hint`, `reply_copy_title`, `reply_signature` | Textos da resposta automática, já traduzidos |

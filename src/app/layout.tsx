@@ -1,44 +1,42 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/react";
+import { I18nProvider } from "@/lib/i18n";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Archivo é variável em peso e largura: a versão larga vira o título, a normal o texto corrido.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "Robôs (RPA), sites e sistemas web para empresas que perdem horas com tarefas manuais.";
 
 export const metadata: Metadata = {
-  title: "FixTeam",
-  description: "O seu melhor amigo no desenvolvimento de sites, landing-pages e RPA's",
+  metadataBase: new URL("https://fixteam.uk"),
+  title: "FixTeam – Automação, sites e sistemas web",
+  description,
   openGraph: {
     title: "FixTeam",
-    description: "O seu melhor amigo no desenvolvimento de sites, landing-pages e RPA's",
+    description,
     url: "https://fixteam.uk/",
     siteName: "FixTeam",
-    images: [
-      {
-        url: "/logo.png", 
-        width: 1200,
-        height: 630,
-        alt: "Logo FixTeam",
-      },
-    ],
+    locale: "pt_BR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "FixTeam",
-    description: "O seu melhor amigo no desenvolvimento de sites, landing-pages e RPA's",
-    images: ["/logo.png"], 
+    description,
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0e2a30",
+};
 
 export default function RootLayout({
   children,
@@ -46,12 +44,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="pt-BR" className={archivo.variable}>
+      <body>
+        <I18nProvider>{children}</I18nProvider>
         <Analytics />
-        {children}
       </body>
     </html>
   );

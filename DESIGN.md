@@ -1,0 +1,75 @@
+# DESIGN.md – fixteam.uk
+
+Fonte de verdade do visual do site. Se o código divergir daqui, este arquivo vale.
+
+## Contexto
+
+- **O que é:** site de serviços (landing page) de uma equipe pequena de desenvolvimento.
+- **Para quem:** pequenas e médias empresas, principalmente no Brasil, que perdem tempo com tarefas manuais.
+- **Ação principal:** mandar uma mensagem pelo formulário de contato.
+- **Adjetivos:** direto, prático, técnico, confiável.
+- **Essência:** oficina de software.
+
+## Direção
+
+Faixas escuras em petróleo intercaladas com fundo claro e frio. O ciano da logo aparece pouco: botão principal, marcadores e o painel do robô.
+
+**Elemento marcante:** o painel "Robô de conciliação bancária" no topo. Ele mostra uma execução real de RPA, passo a passo, no lugar de uma ilustração ou de um modelo 3D. É a única animação automática da página e roda uma vez.
+
+**Recurso gráfico:** a barrinha ciano arredondada, tirada da logo. Usada como marcador de lista, marcador de etapa e barra de progresso.
+
+## Cores
+
+| Token | Hex | Uso |
+| --- | --- | --- |
+| `petrol` | `#0E2A30` | Cor dominante: faixas escuras, texto principal no claro, botão do formulário |
+| `petrol-raised` | `#163A41` | Superfície elevada sobre o petróleo |
+| `petrol-line` | `#2B5058` | Linhas e bordas no escuro |
+| `on-petrol` / `on-petrol-muted` | `#F1F6F5` / `#A9C0C2` | Texto no escuro |
+| `paper` | `#EEF2F1` | Fundo claro (frio, não bege) |
+| `surface` | `#FFFFFF` | Campos e seção de contato |
+| `muted` | `#4C6266` | Texto secundário no claro |
+| `line` | `#C8D3D2` | Linhas no claro |
+| `signal` | `#19D3DA` | Ciano da logo: CTA, marcadores |
+| `signal-ink` | `#0A7076` | Ciano escuro para foco e links no claro (contraste AA) |
+| `danger` | `#B42318` | Erros |
+
+Ciano nunca é usado como cor de texto sobre fundo claro. Para isso existe o `signal-ink`.
+
+## Tipografia
+
+- **Archivo** (variável em peso e largura), uma família só.
+- Títulos: Archivo larga (`font-stretch: 125%`, classe `font-wide`), peso 700–800.
+- Texto: Archivo normal, base 17px, altura de linha 1.6, linhas com até ~75 caracteres.
+
+## Forma e espaço
+
+- Raio: 4px (`rounded-sm`) em botões e campos, 8px (`rounded-md`) em painéis.
+- Sem sombras. Separação por borda ou troca de fundo.
+- Seções com 80–112px na vertical. Conteúdo com até 1152px de largura (`max-w-6xl`).
+- Layout em colunas assimétricas, alinhado à esquerda. Serviços em linhas com divisórias, não em cards.
+
+## Movimento
+
+- Só o painel do robô anima sozinho (opacidade, escala e `scaleX`, sem animar layout).
+- `prefers-reduced-motion`: o painel aparece direto no estado final.
+- Interações: transições de cor de até 200ms.
+
+## Acessibilidade
+
+- Foco visível em tudo (`signal-ink` no claro, `signal` no escuro).
+- Labels visíveis nos campos, erros ligados por `aria-describedby`, alerta com `role="alert"`.
+- Alvos de toque com pelo menos 32px, botões principais com 44px ou mais.
+
+## O que evitar
+
+Gradiente em texto, brilhos e manchas desfocadas de fundo, cards idênticos com ícone em cima, numeração 01/02/03 fora de sequência real, títulos com rótulos em caixa alta, animação de entrada em cada seção.
+
+## Auditoria anti-"cara de IA"
+
+Checado contra `.claude/skills/frontend-design-deslop/references/slop-checklist.md` (na pasta de trabalho), em 2026-11-29:
+
+- Sem Inter/Geist, sem roxo/índigo, sem gradiente, sem glow, sem glassmorphism.
+- Hero com conteúdo do próprio negócio, não com métricas genéricas.
+- Numeração só no processo, que é uma sequência.
+- Um único momento animado, respeitando reduced motion.
