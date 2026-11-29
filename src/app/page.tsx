@@ -127,7 +127,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contato" aria-labelledby="contato-titulo" className="border-t border-line bg-surface py-20 md:py-28">
+        <section id="contato" aria-labelledby="contato-titulo" className="on-petrol bg-petrol py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:grid-rows-[auto_1fr]">
             <div>
               <h2 id="contato-titulo" className="font-wide text-3xl font-bold tracking-[-0.01em] md:text-[2.6rem] md:leading-tight">

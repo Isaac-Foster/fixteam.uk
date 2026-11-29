@@ -12,7 +12,7 @@ Fonte de verdade do visual do site. Se o código divergir daqui, este arquivo va
 
 ## Direção
 
-Faixas escuras em petróleo intercaladas com fundo claro e frio. O ciano da logo aparece pouco: botão principal, marcadores e o painel do robô.
+Site todo escuro, como a versão anterior: faixas em petróleo intercaladas com um fundo base mais escuro. O ciano da logo aparece pouco: botões principais, marcadores e o painel do robô.
 
 **Elemento marcante:** o painel "Robô de conciliação bancária" no topo. Ele mostra uma execução real de RPA, passo a passo, no lugar de uma ilustração ou de um modelo 3D. É a única animação automática da página e roda uma vez.
 
@@ -22,19 +22,18 @@ Faixas escuras em petróleo intercaladas com fundo claro e frio. O ciano da logo
 
 | Token | Hex | Uso |
 | --- | --- | --- |
-| `petrol` | `#0E2A30` | Cor dominante: faixas escuras, texto principal no claro, botão do formulário |
-| `petrol-raised` | `#163A41` | Superfície elevada sobre o petróleo |
-| `petrol-line` | `#2B5058` | Linhas e bordas no escuro |
-| `on-petrol` / `on-petrol-muted` | `#F1F6F5` / `#A9C0C2` | Texto no escuro |
-| `paper` | `#EEF2F1` | Fundo claro (frio, não bege) |
-| `surface` | `#FFFFFF` | Campos e seção de contato |
-| `muted` | `#4C6266` | Texto secundário no claro |
-| `line` | `#C8D3D2` | Linhas no claro |
-| `signal` | `#19D3DA` | Ciano da logo: CTA, marcadores |
-| `signal-ink` | `#0A7076` | Ciano escuro para foco e links no claro (contraste AA) |
-| `danger` | `#B42318` | Erros |
+| `petrol` | `#0E2A30` | Faixas: topo, processo, contato, rodapé |
+| `petrol-raised` | `#163A41` | Superfície elevada sobre o petróleo (painel do robô) |
+| `petrol-line` | `#2B5058` | Linhas e bordas sobre o petróleo |
+| `on-petrol` / `on-petrol-muted` | `#F1F6F5` / `#A9C0C2` | Texto sobre o petróleo |
+| `paper` | `#091A1E` | Fundo base, mais escuro que o petróleo (serviços, quem somos, card do formulário) |
+| `surface` | `#11282E` | Campos do formulário |
+| `ink` / `muted` | `#EEF4F3` / `#9DB4B7` | Texto sobre o fundo base |
+| `line` | `#28484F` | Linhas sobre o fundo base |
+| `signal` | `#19D3DA` | Ciano da logo: botões principais, marcadores, foco |
+| `danger` / `danger-soft` | `#FF8F80` / `#3A1C19` | Erros |
 
-Ciano nunca é usado como cor de texto sobre fundo claro. Para isso existe o `signal-ink`.
+O fundo nunca é preto puro e o texto nunca é branco puro. `color-scheme: dark` deixa os controles nativos (select, scrollbar) no tema escuro.
 
 ## Tipografia
 
@@ -57,7 +56,7 @@ Ciano nunca é usado como cor de texto sobre fundo claro. Para isso existe o `si
 
 ## Acessibilidade
 
-- Foco visível em tudo (`signal-ink` no claro, `signal` no escuro).
+- Foco visível em tudo (contorno ciano).
 - Labels visíveis nos campos, erros ligados por `aria-describedby`, alerta com `role="alert"`.
 - Alvos de toque com pelo menos 32px, botões principais com 44px ou mais.
 
