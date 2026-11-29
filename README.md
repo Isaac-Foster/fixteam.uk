@@ -41,13 +41,13 @@ Os IDs ficam fixos em `src/lib/emailjs.ts`:
 
 | Constante | Valor | Onde fica no painel |
 | --- | --- | --- |
-| `SERVICE_ID` | `service_fixteam` | Email Services > (serviço) > Service ID |
+| `SERVICE_ID` | `service_y7nik7x` (Gmail) | Email Services > (serviço) > Service ID |
 | `TEMPLATE_ID` | `template_f2bl20v` | Email Templates > (template de aviso) > Settings > Template ID |
 | `PUBLIC_KEY` | `vLAiluFZGzcOmZHdE` | Account > General > Public Key |
 
 Se criar outro serviço ou template, atualize as constantes. Se gerar chaves novas (Refresh Keys), atualize `PUBLIC_KEY`.
 
-**1. Serviço.** Em **Email Services**, conecte o provedor que envia os e-mails (Gmail, Outlook, SMTP etc.) com o Service ID `service_fixteam`. Para enviar pelo Brevo, use SMTP com `smtp-relay.brevo.com`, porta `587`, e o login/senha SMTP do Brevo.
+**1. Serviço.** Em **Email Services**, conecte o provedor que envia os e-mails (Gmail, Outlook, SMTP etc.) e copie o Service ID para `SERVICE_ID`. Para enviar pelo Brevo, use SMTP com `smtp-relay.brevo.com`, porta `587`, e o login/senha SMTP do Brevo.
 
 **2. Template de aviso para a equipe.** Em **Email Templates > Create New Template**:
 
