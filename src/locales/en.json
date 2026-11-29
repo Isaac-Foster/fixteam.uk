@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "htmlLang": "en"
+  },
+  "nav": {
+    "services": "Services",
+    "process": "How we work",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Talk to us",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "We automate the repetitive work.",
+    "lead": "FixTeam builds bots (RPA), websites and web apps for companies that lose hours to manual tasks. You walk us through the process, we build the solution and keep looking after it once it ships.",
+    "primary": "Tell us your process",
+    "secondary": "See services",
+    "run": {
+      "label": "Example run",
+      "title": "Bank reconciliation bot",
+      "status": "Done",
+      "steps": [
+        { "label": "Logs into online banking for 3 banks", "time": "0:41" },
+        { "label": "Downloads and reads 1,284 transactions", "time": "3:12" },
+        { "label": "Matches amounts against ERP invoices", "time": "1:58" },
+        { "label": "Sends the report to finance", "time": "0:06" }
+      ],
+      "total": "Total time: 5min57s, with nobody typing."
+    }
+  },
+  "services": {
+    "title": "What we do",
+    "lead": "Three kinds of work that often go together: the bot feeds the system, the website brings in customers.",
+    "examplesLabel": "Examples",
+    "items": [
+      {
+        "name": "Automation (RPA)",
+        "text": "Bots that operate systems, portals and spreadsheets the way a person would, without getting tired or making typos.",
+        "examples": [
+          "Issuing and reading invoices",
+          "Bank reconciliation",
+          "Collecting data from portals",
+          "Connecting systems that have no API"
+        ]
+      },
+      {
+        "name": "Websites and landing pages",
+        "text": "Fast pages that are easy to find on Google and built to get visitors in touch.",
+        "examples": [
+          "Company websites",
+          "Campaign landing pages",
+          "Technical SEO",
+          "Forms connected to your inbox or CRM"
+        ]
+      },
+      {
+        "name": "Web apps",
+        "text": "Custom internal tools for when the spreadsheet can no longer keep up.",
+        "examples": [
+          "Dashboards and reports",
+          "Customer portals",
+          "Records and approval flows",
+          "API integrations"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "title": "How we work",
+    "lead": "From the first call to ongoing support, you always know which stage the project is in.",
+    "steps": [
+      {
+        "title": "Discovery",
+        "text": "We learn about your business and map the process as it runs today."
+      },
+      {
+        "title": "Proposal",
+        "text": "You get scope, timeline and price before any code is written."
+      },
+      {
+        "title": "Build",
+        "text": "We ship in increments so you can test along the way."
+      },
+      {
+        "title": "Launch and support",
+        "text": "We go live, train your team and keep monitoring."
+      }
+    ]
+  },
+  "about": {
+    "title": "About us",
+    "paragraphs": [
+      "FixTeam is a team of developers and automation specialists. Our job is to make technology solve real, everyday problems for a business.",
+      "With years of experience in RPA and web development, we build solutions that work today and stay easy to maintain as your business grows."
+    ],
+    "facts": [
+      { "term": "Response", "detail": "Within 24 hours" },
+      { "term": "Languages", "detail": "Calls in Portuguese; written support also in English" },
+      { "term": "Support", "detail": "Ongoing, after launch" }
+    ]
+  },
+  "contact": {
+    "title": "Let's talk",
+    "lead": "Tell us what you want to automate or build. We reply within 24 hours.",
+    "channelsTitle": "Other channels",
+    "emailLabel": "Email",
+    "discordLabel": "Discord",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "What kind of process can be automated?",
+        "a": "Repetitive tasks with clear rules, done in systems, portals or spreadsheets: issuing and checking invoices, downloading reports, reconciling payments, copying data from one system to another."
+      },
+      {
+        "q": "How long does a project take?",
+        "a": "It depends on the scope. After the first call we send a proposal with a defined timeline and price."
+      },
+      {
+        "q": "Do you offer support after launch?",
+        "a": "Yes. We monitor how it runs and adjust the solution when your systems or your process change."
+      }
+    ],
+    "form": {
+      "name": { "label": "Name", "placeholder": "Jane Smith" },
+      "email": { "label": "Email", "placeholder": "jane@company.com" },
+      "subject": {
+        "label": "Subject",
+        "placeholder": "Choose an option",
+        "options": {
+          "rpa": "Automation (RPA)",
+          "website": "Website or landing page",
+          "webapp": "Web app",
+          "other": "Something else"
+        }
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "E.g. every day someone downloads statements from 3 banks and types them into the ERP.",
+        "hint": "The more detail about the current process, the better."
+      },
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": {
+        "title": "Message sent",
+        "text": "We sent a confirmation to {email}. We reply within 24 hours.",
+        "again": "Send another message"
+      },
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "subject": "Choose a subject.",
+        "message": "Write at least 10 characters.",
+        "invalid": "Check the highlighted fields.",
+        "rate_limit": "Too many messages in a short time. Try again in a few minutes.",
+        "send_failed": "We could not send it right now. Try again or write to contact@fixteam.uk.",
+        "not_configured": "Sending is unavailable right now. Write to contact@fixteam.uk.",
+        "network": "No connection to the server. Check your internet and try again."
+      }
+    }
+  },
+  "email": {
+    "confirmSubject": "We got your message",
+    "greeting": "Hi {name},",
+    "body": "We received your message about {subject} and will reply within 24 hours, to this same address.",
+    "replyHint": "If you want to add anything, just reply to this email.",
+    "copyTitle": "Your message",
+    "signature": "The FixTeam team"
+  },
+  "footer": {
+    "text": "Automation, websites and web apps.",
+    "rights": "All rights reserved."
+  }
+}

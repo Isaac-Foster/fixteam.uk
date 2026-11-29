@@ -1,184 +1,122 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight, Globe } from 'lucide-react';
-import { openJSON } from "@/utils/useGeoLocation";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+import type { Lang } from "@/locales";
 
-interface Props {
-  t: any;
-  setT?: (translations: any) => void;
-  currentLanguage?: string;
-  setCurrentLanguage?: (lang: string) => void;
-}
+const LANGS: { code: Lang; label: string; name: string }[] = [
+  { code: "pt", label: "PT", name: "Português" },
+  { code: "en", label: "EN", name: "English" },
+];
 
-export default function Navbar({ t, setT, currentLanguage = "BR", setCurrentLanguage }: Props) {
-  
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const toggleLanguage = async (lang: string) => {
-    if (setT && setCurrentLanguage) {
-      const translations = await openJSON(lang);
-      setT(translations); // Atualizando a tradução do site!
-      setCurrentLanguage(lang); // Atualizando o estado do idioma!
-      
-      // Salvando a preferência do usuário no localStorage
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('preferredLanguage', lang);
-      }
-      
-      setLangMenuOpen(false); // Fechar o menu de idioma!
-    }
-  };
+function LanguageSwitch() {
+  const { lang, setLang, t } = useI18n();
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 
-        ${scrolled ? "bg-black/20 backdrop-blur-lg py-4 shadow-cyan-500/40 shadow-lg" : "bg-transparent py-6"}
-      `}
-    >
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <Link href="/">
-          <img src="/logo.png" width={150} height={150} alt="Logo" />
+    <div role="group" aria-label={t.nav.language} className="flex rounded-sm border border-petrol-line p-0.5 text-sm">
+      {LANGS.map((option) => (
+        <button
+          key={option.code}
+          type="button"
+          lang={option.code}
+          aria-label={option.name}
+          aria-pressed={lang === option.code}
+          onClick={() => setLang(option.code)}
+          className="min-h-8 min-w-9 rounded-[3px] px-2 font-medium text-on-petrol-muted transition-colors hover:text-on-petrol aria-pressed:bg-petrol-raised aria-pressed:text-on-petrol"
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function Navbar() {
+  const { t } = useI18n();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const links = [
+    { href: "#servicos", label: t.nav.services },
+    { href: "#processo", label: t.nav.process },
+    { href: "#sobre", label: t.nav.about },
+    { href: "#contato", label: t.nav.contact },
+  ];
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen]);
+
+  return (
+    <header className="on-petrol sticky top-0 z-50 border-b border-petrol-line bg-petrol text-on-petrol">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+        <Link href="#inicio" aria-label="FixTeam" className="shrink-0">
+          <Image src="/logo.png" alt="FixTeam" width={464} height={90} priority className="h-auto w-[124px]" />
         </Link>
 
-        <nav className="hidden md:flex items-center space-x-8">
-          {t.navbar.map((link: any, index: number) => (
-            <Link key={index} href={link.link} className="text-gray-300 hover:text-blue-400 transition-colors">
+        <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="text-[0.95rem] text-on-petrol-muted transition-colors hover:text-on-petrol">
               {link.label}
             </Link>
           ))}
-
-          {/* Botão de idioma - Desktop */}
-          <div className="relative">
-            <button
-              onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="flex items-center text-gray-300 hover:text-blue-400 transition-colors"
-            >
-              <Globe size={20} className="mr-1" />
-              <span>{currentLanguage === "BR" ? "PT" : "EN"}</span>
-            </button>
-
-            {langMenuOpen && (
-              <div className="absolute top-full right-0 mt-2 bg-gray-800 rounded-lg shadow-lg overflow-hidden z-50">
-                <button
-                  onClick={() => toggleLanguage("BR")}
-                  className={`block w-full text-left px-4 py-2 ${
-                    currentLanguage === "BR" ? "bg-blue-600" : "hover:bg-gray-700"
-                  } text-white`}
-                >
-                  Português
-                </button>
-                <button
-                  onClick={() => toggleLanguage("EN")}
-                  className={`block w-full text-left px-4 py-2 ${
-                    currentLanguage === "EN" ? "bg-blue-600" : "hover:bg-gray-700"
-                  } text-white`}
-                >
-                  English
-                </button>
-              </div>
-            )}
-          </div>
-
-          <Link
-            href="#contact"
-            className="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition-all flex items-center"
-          >
-            {t.cta.getStarted}
-            <ChevronRight className="ml-1" size={16} />
-          </Link>
         </nav>
 
-        <div className="md:hidden flex items-center">
-          {/* Botão de idioma - Mobile */}
-          <button onClick={() => setLangMenuOpen(!langMenuOpen)} className="text-gray-300 hover:text-white mr-4 flex items-center">
-            <Globe size={20} />
-          </button>
-
-          <button className="text-gray-300 hover:text-white" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="hidden items-center gap-4 md:flex">
+          <LanguageSwitch />
+          <Link
+            href="#contato"
+            className="rounded-sm bg-signal px-4 py-2 text-[0.95rem] font-semibold text-petrol transition-colors hover:bg-signal-hover active:translate-y-px"
+          >
+            {t.nav.cta}
+          </Link>
         </div>
+
+        <button
+          type="button"
+          className="-mr-2 flex size-11 items-center justify-center text-on-petrol md:hidden"
+          aria-expanded={isOpen}
+          aria-controls="menu-mobile"
+          aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <X size={24} strokeWidth={1.75} /> : <Menu size={24} strokeWidth={1.75} />}
+        </button>
       </div>
 
-      {/* Menu de idiomas - Mobile */}
-      <AnimatePresence>
-        {langMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden absolute right-4 top-16 bg-gray-800 rounded-lg shadow-lg overflow-hidden z-50"
-          >
-            <button
-              onClick={() => toggleLanguage("BR")}
-              className={`block w-full text-left px-4 py-2 ${
-                currentLanguage === "BR" ? "bg-blue-600" : "hover:bg-gray-700"
-              } text-white`}
-            >
-              Português
-            </button>
-            <button
-              onClick={() => toggleLanguage("EN")}
-              className={`block w-full text-left px-4 py-2 ${
-                currentLanguage === "EN" ? "bg-blue-600" : "hover:bg-gray-700"
-              } text-white`}
-            >
-              English
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Menu Mobile */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-gray-800"
-          >
-            <div className="container mx-auto px-4 py-4">
-              <nav className="flex flex-col space-y-4">
-                {t.navbar.map((link: any, index: number) => (
-                  <Link
-                    key={index}
-                    href={link.link}
-                    className="text-gray-300 hover:text-blue-400 transition-colors py-2"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Link
-                  href="#contact"
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition-all flex items-center justify-center"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {t.cta.getStarted}
-                  <ChevronRight className="ml-1" size={16} />
-                </Link>
-              </nav>
+      {isOpen && (
+        <div id="menu-mobile" className="border-t border-petrol-line md:hidden">
+          <nav aria-label="Principal" className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-6">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="border-b border-petrol-line/60 py-3 text-on-petrol-muted hover:text-on-petrol"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="flex items-center justify-between gap-4 pt-4 pb-2">
+              <LanguageSwitch />
+              <Link
+                href="#contato"
+                onClick={() => setIsOpen(false)}
+                className="rounded-sm bg-signal px-4 py-2.5 font-semibold text-petrol hover:bg-signal-hover"
+              >
+                {t.nav.cta}
+              </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

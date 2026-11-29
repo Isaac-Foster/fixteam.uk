@@ -1,40 +1,145 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Tokens da marca. Petróleo é a cor dominante, o ciano vem da logo e aparece pouco:
+  botão principal, marcadores e o painel do robô. Detalhes em DESIGN.md.
+*/
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, sans-serif;
+
+  --color-petrol: #0e2a30;
+  --color-petrol-raised: #163a41;
+  --color-petrol-line: #2b5058;
+  --color-on-petrol: #f1f6f5;
+  --color-on-petrol-muted: #a9c0c2;
+
+  --color-paper: #eef2f1;
+  --color-surface: #ffffff;
+  --color-ink: #0e2a30;
+  --color-muted: #4c6266;
+  --color-line: #c8d3d2;
+
+  --color-signal: #19d3da;
+  --color-signal-hover: #4fe0e5;
+  --color-signal-ink: #0a7076;
+
+  --color-danger: #b42318;
+  --color-danger-soft: #fbeae8;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-petrol :focus-visible {
+    outline-color: var(--color-signal);
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-petrol);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility font-wide {
+  font-stretch: 125%;
 }
 
-
-*::-webkit-scrollbar {
-  width: 8px;
-  background-color: #101828 ;
+@utility font-condensed {
+  font-stretch: 85%;
 }
 
-*::-webkit-scrollbar-track {
-  background: #101828;
-  border-radius: 5px;
+/* Painel do robô no topo: único momento animado da página, roda uma vez. */
+.run-step {
+  animation: run-step-in 320ms var(--ease-out) both;
+  animation-delay: calc(400ms + var(--i) * 520ms);
 }
 
-*::-webkit-scrollbar-thumb {
-  background-color: #1e2ac96e;
-  border-radius: 6px;
+.run-check {
+  animation: run-check-in 220ms var(--ease-out) both;
+  animation-delay: calc(760ms + var(--i) * 520ms);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: #1e29c99d;
+.run-bar {
+  transform-origin: left center;
+  animation: run-bar 2.45s linear both;
+  animation-delay: 400ms;
+}
+
+.run-done {
+  animation: run-fade 300ms var(--ease-out) both;
+  animation-delay: 2.9s;
+}
+
+@keyframes run-step-in {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes run-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes run-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes run-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .run-step,
+  .run-check,
+  .run-bar,
+  .run-done {
+    animation: none;
+  }
 }

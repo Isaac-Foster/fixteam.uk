@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "htmlLang": "pt-BR"
+  },
+  "nav": {
+    "services": "Serviços",
+    "process": "Como trabalhamos",
+    "about": "Quem somos",
+    "contact": "Contato",
+    "cta": "Fale com a gente",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma"
+  },
+  "hero": {
+    "title": "O trabalho repetitivo, a gente automatiza.",
+    "lead": "A FixTeam desenvolve robôs (RPA), sites e sistemas web para empresas que perdem horas com tarefas manuais. Você explica o processo, a gente constrói a solução e continua cuidando dela depois da entrega.",
+    "primary": "Contar meu processo",
+    "secondary": "Ver serviços",
+    "run": {
+      "label": "Exemplo de execução",
+      "title": "Robô de conciliação bancária",
+      "status": "Concluído",
+      "steps": [
+        { "label": "Acessa o internet banking de 3 bancos", "time": "0:41" },
+        { "label": "Baixa e lê 1.284 lançamentos", "time": "3:12" },
+        { "label": "Cruza os valores com as notas do ERP", "time": "1:58" },
+        { "label": "Envia o relatório para o financeiro", "time": "0:06" }
+      ],
+      "total": "Tempo total: 5min57s, sem ninguém digitando."
+    }
+  },
+  "services": {
+    "title": "O que fazemos",
+    "lead": "Três frentes de trabalho que muitas vezes andam juntas: o robô alimenta o sistema, o site traz o cliente.",
+    "examplesLabel": "Exemplos",
+    "items": [
+      {
+        "name": "Automação (RPA)",
+        "text": "Robôs que operam sistemas, portais e planilhas do jeito que uma pessoa faria, sem cansar e sem erro de digitação.",
+        "examples": [
+          "Emissão e leitura de notas fiscais",
+          "Conciliação bancária",
+          "Coleta de dados em portais",
+          "Integração entre sistemas sem API"
+        ]
+      },
+      {
+        "name": "Sites e landing pages",
+        "text": "Páginas rápidas, fáceis de encontrar no Google e feitas para o visitante entrar em contato.",
+        "examples": [
+          "Sites institucionais",
+          "Landing pages de campanha",
+          "SEO técnico",
+          "Formulários ligados ao seu e-mail ou CRM"
+        ]
+      },
+      {
+        "name": "Sistemas web",
+        "text": "Ferramentas internas sob medida para quando a planilha já não dá conta.",
+        "examples": [
+          "Painéis e relatórios",
+          "Portais para clientes",
+          "Cadastros e fluxos de aprovação",
+          "Integrações via API"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "title": "Como trabalhamos",
+    "lead": "Do primeiro contato ao suporte, você sabe em que etapa o projeto está.",
+    "steps": [
+      {
+        "title": "Entendimento",
+        "text": "Conversamos sobre o seu negócio e mapeamos o processo como ele é hoje."
+      },
+      {
+        "title": "Proposta",
+        "text": "Você recebe escopo, prazo e valor antes de qualquer linha de código."
+      },
+      {
+        "title": "Construção",
+        "text": "Desenvolvemos com entregas parciais, para você testar no caminho."
+      },
+      {
+        "title": "Entrega e suporte",
+        "text": "Colocamos no ar, treinamos sua equipe e seguimos acompanhando."
+      }
+    ]
+  },
+  "about": {
+    "title": "Quem somos",
+    "paragraphs": [
+      "A FixTeam é uma equipe de desenvolvedores e especialistas em automação. Nosso trabalho é fazer a tecnologia resolver problemas reais do dia a dia de uma empresa.",
+      "Com anos de experiência em RPA e desenvolvimento web, construímos soluções que funcionam hoje e continuam fáceis de manter quando o seu negócio cresce."
+    ],
+    "facts": [
+      { "term": "Resposta", "detail": "Em até 24 horas" },
+      { "term": "Atendimento", "detail": "Chamadas em português; por escrito, também em inglês" },
+      { "term": "Suporte", "detail": "Contínuo, depois da entrega" }
+    ]
+  },
+  "contact": {
+    "title": "Vamos conversar",
+    "lead": "Conte o que você quer automatizar ou construir. Respondemos em até 24 horas.",
+    "channelsTitle": "Outros canais",
+    "emailLabel": "E-mail",
+    "discordLabel": "Discord",
+    "faqTitle": "Perguntas frequentes",
+    "faq": [
+      {
+        "q": "Que tipo de processo dá para automatizar?",
+        "a": "Tarefas repetitivas, com regras claras, feitas em sistemas, portais ou planilhas: emitir e conferir notas, baixar relatórios, conciliar pagamentos, copiar dados de um sistema para outro."
+      },
+      {
+        "q": "Quanto tempo leva um projeto?",
+        "a": "Depende do escopo. Depois da primeira conversa enviamos uma proposta com prazo e valor definidos."
+      },
+      {
+        "q": "Vocês dão suporte depois da entrega?",
+        "a": "Sim. Acompanhamos o funcionamento e ajustamos a solução quando o seu sistema ou o seu processo mudar."
+      }
+    ],
+    "form": {
+      "name": { "label": "Nome", "placeholder": "Maria Souza" },
+      "email": { "label": "E-mail", "placeholder": "maria@empresa.com.br" },
+      "subject": {
+        "label": "Assunto",
+        "placeholder": "Escolha uma opção",
+        "options": {
+          "rpa": "Automação (RPA)",
+          "website": "Site ou landing page",
+          "webapp": "Sistema web",
+          "other": "Outro assunto"
+        }
+      },
+      "message": {
+        "label": "Mensagem",
+        "placeholder": "Ex.: todo dia alguém baixa os extratos de 3 bancos e lança no ERP à mão.",
+        "hint": "Quanto mais detalhes sobre o processo atual, melhor."
+      },
+      "submit": "Enviar mensagem",
+      "sending": "Enviando…",
+      "success": {
+        "title": "Mensagem enviada",
+        "text": "Enviamos uma confirmação para {email}. Respondemos em até 24 horas.",
+        "again": "Enviar outra mensagem"
+      },
+      "errors": {
+        "name": "Informe seu nome.",
+        "email": "Informe um e-mail válido.",
+        "subject": "Escolha um assunto.",
+        "message": "Escreva pelo menos 10 caracteres.",
+        "invalid": "Revise os campos destacados.",
+        "rate_limit": "Muitas mensagens em pouco tempo. Tente de novo em alguns minutos.",
+        "send_failed": "Não conseguimos enviar agora. Tente de novo ou escreva para contact@fixteam.uk.",
+        "not_configured": "O envio está indisponível no momento. Escreva para contact@fixteam.uk.",
+        "network": "Sem conexão com o servidor. Verifique sua internet e tente de novo."
+      }
+    }
+  },
+  "email": {
+    "confirmSubject": "Recebemos sua mensagem",
+    "greeting": "Olá, {name}.",
+    "body": "Recebemos sua mensagem sobre {subject} e vamos responder em até 24 horas, neste mesmo endereço.",
+    "replyHint": "Se quiser acrescentar algo, é só responder este e-mail.",
+    "copyTitle": "Sua mensagem",
+    "signature": "Equipe FixTeam"
+  },
+  "footer": {
+    "text": "Automação, sites e sistemas web.",
+    "rights": "Todos os direitos reservados."
+  }
+}
