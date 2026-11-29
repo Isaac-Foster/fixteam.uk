@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /*
-  Tokens da marca. Petróleo é a cor dominante, o ciano vem da logo e aparece pouco:
-  botão principal, marcadores e o painel do robô. Detalhes em DESIGN.md.
+  Tokens da marca. Site todo escuro: faixas em petróleo alternam com um fundo base mais fundo.
+  O ciano vem da logo e aparece pouco: botões principais, marcadores e o painel do robô.
+  Detalhes em DESIGN.md.
 */
 @theme {
   --font-sans: var(--font-archivo), ui-sans-serif, sans-serif;
@@ -13,18 +14,19 @@
   --color-on-petrol: #f1f6f5;
   --color-on-petrol-muted: #a9c0c2;
 
-  --color-paper: #eef2f1;
-  --color-surface: #ffffff;
-  --color-ink: #0e2a30;
-  --color-muted: #4c6266;
-  --color-line: #c8d3d2;
+  /* Fundo base (mais escuro que o petróleo), superfície dos campos e texto sobre ele. */
+  --color-paper: #091a1e;
+  --color-surface: #11282e;
+  --color-ink: #eef4f3;
+  --color-muted: #9db4b7;
+  --color-line: #28484f;
 
   --color-signal: #19d3da;
   --color-signal-hover: #4fe0e5;
-  --color-signal-ink: #0a7076;
+  --color-signal-ink: #19d3da;
 
-  --color-danger: #b42318;
-  --color-danger-soft: #fbeae8;
+  --color-danger: #ff8f80;
+  --color-danger-soft: #3a1c19;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -34,6 +36,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }

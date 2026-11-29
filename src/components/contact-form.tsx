@@ -12,7 +12,7 @@ type Values = Record<ContactField, string>;
 const EMPTY: Values = { name: "", email: "", subject: "", message: "" };
 
 const fieldClass =
-  "block w-full rounded-sm border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-muted/60 focus:border-signal-ink focus:shadow-[0_0_0_3px_rgb(25_211_218/0.35)] focus:outline-none aria-invalid:border-danger aria-invalid:focus:shadow-[0_0_0_3px_rgb(180_35_24/0.2)] disabled:opacity-60";
+  "block w-full rounded-sm border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-muted/60 focus:border-signal-ink focus:shadow-[0_0_0_3px_rgb(25_211_218/0.3)] focus:outline-none aria-invalid:border-danger aria-invalid:focus:shadow-[0_0_0_3px_rgb(255_143_128/0.25)] disabled:opacity-60";
 
 export default function ContactForm() {
   const { t, lang } = useI18n();
@@ -163,7 +163,7 @@ export default function ContactForm() {
           aria-invalid={invalid.includes("subject") || undefined}
           aria-describedby={describedBy("subject")}
           disabled={sending}
-          className={`${fieldClass} appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='none'%20stroke='%230e2a30'%20stroke-width='1.75'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_0.875rem_center] bg-no-repeat pr-10 ${values.subject ? "" : "text-muted"}`}
+          className={`${fieldClass} appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='none'%20stroke='%239db4b7'%20stroke-width='1.75'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_0.875rem_center] bg-no-repeat pr-10 ${values.subject ? "" : "text-muted"}`}
         >
           <option value="" disabled>
             {form.subject.placeholder}
@@ -216,7 +216,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-petrol px-6 font-semibold text-on-petrol transition-colors hover:bg-petrol-raised active:translate-y-px disabled:cursor-progress disabled:opacity-80 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-signal px-6 font-semibold text-petrol transition-colors hover:bg-signal-hover active:translate-y-px disabled:cursor-progress disabled:opacity-80 sm:w-auto"
       >
         {sending && <LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" aria-hidden />}
         {sending ? form.sending : form.submit}

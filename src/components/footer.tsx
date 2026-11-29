@@ -15,7 +15,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="on-petrol bg-petrol text-on-petrol">
+    <footer className="on-petrol border-t border-petrol-line bg-petrol text-on-petrol">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image src="/logo.png" alt="FixTeam" width={464} height={90} className="h-auto w-[132px]" />
